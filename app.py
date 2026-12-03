@@ -1,23 +1,33 @@
 import streamlit as st
 
-st.title("Welcome to Mubarak's Farm 🌾")
-st.write("We sell rice, maize, and soya beans")
+st.set_page_config(page_title="Mubarak Farm", page_icon="🌾", layout="centered")
 
-name = st.text_input("What is your name? ")
-item = st.selectbox("What do you want to buy?", ["rice", "maize", "soya beans"])
-how_many = st.number_input("How many bags do you want?", min_value=1, step=1)
+# YOUR WHATSAPP NUMBER - Already Added!
+WHATSAPP_NUMBER = "233548505597"
 
-if st.button("Calculate Total Price"):
-    st.success(f"Nice to meet you, {name}!")
-    price_per_item = 500
-    total_cost = how_many * price_per_item
-    st.write(f"The total cost for {how_many} {item} is {total_cost} cedis")
-    st.write("Thank you for buying from us!")
-    st.write("---")
-st.write("### 📞 Contact & Payment")
-st.write("Order on WhatsApp and pay with MTN MoMo")
+st.markdown("<h1 style='text-align: center; color: #2E7D32;'>🌾 MUBARAK FARM 🌾</h1>", unsafe_allow_html=True)
+st.markdown("<p style='text-align: center; font-size: 18px;'>We sell Rice, Maize, and Soya Beans<br>Fresh From The Farm - Direct To You</p>", unsafe_allow_html=True)
+st.markdown("---")
 
-st.link_button("Chat on WhatsApp", "https://wa.me/+233548505597")
+products = [
+    {"name": "🍚 Rice", "desc": "Clean, quality rice. Good for home and market."},
+    {"name": "🌽 Maize", "desc": "Fresh dried maize. Good for food and animal feed."},
+    {"name": "🫘 Soya Beans", "desc": "Quality soya beans. High protein, well dried."},
+]
 
-st.write("**MTN MoMo:** 0548505597 - Name: Rahima Suale")
-st.write("Send your MoMo receipt on WhatsApp to confirm your order!")
+for p in products:
+    with st.container():
+        st.markdown(f"### {p['name']}")
+        st.write(p['desc'])
+        st.markdown("**Price:** Ask For Price - Call / WhatsApp Us")
+        msg = f"Hello Mubarak Farm, I want to buy {p['name']}. What is the price?"
+        link = f"https://wa.me/{WHATSAPP_NUMBER}?text={msg.replace(' ', '%20')}"
+        st.link_button(f"📱 Order {p['name']} on WhatsApp", link, use_container_width=True)
+        st.markdown("---")
+
+st.markdown("### 📞 Contact Us")
+st.write("Click below to chat with us on WhatsApp")
+st.link_button("💬 Chat On WhatsApp Now", f"https://wa.me/{WHATSAPP_NUMBER}", use_container_width=True, type="primary")
+
+st.markdown("---")
+st.markdown("<p style='text-align: center; color: grey;'>Mubarak Farm - Kumasi, Ghana 🇬🇭</p>", unsafe_allow_html=True)
